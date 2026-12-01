@@ -208,7 +208,7 @@
       if (!answered) msg.textContent = "Tap Yes or No for the system you use now.";
       else if (answered < total) msg.textContent = answered + " of " + total + " answered. Keep going.";
       else if (yes === total) msg.textContent = "Your system does all " + total + ". VIKI Books does too, made here and priced in TT dollars.";
-      else msg.innerHTML = "Your system does " + yes + " of " + total + ". <b>VIKI Books does all " + total + ".</b> Try it free for 30 days and see the difference.";
+      else msg.innerHTML = "Your system does " + yes + " of " + total + ". <b>VIKI Books does all " + total + ".</b> Try it free for 14 days and see the difference.";
       c.classList.toggle("done", answered === total);
     }
     rows.forEach(function (r) {
