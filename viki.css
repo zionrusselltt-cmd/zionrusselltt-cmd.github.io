@@ -802,6 +802,46 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
   .launch__copy { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
 
+/* ================= phones: neat, Stripe-like ================= */
+@media (max-width: 760px) {
+  /* one-line pill */
+  .chip { font-size: 13px; white-space: nowrap; max-width: 100%; }
+  .chip__more { display: none; }
+  /* calmer headings */
+  .prod h2, .story h2, .sec h2, .split2__txt h2, .wrap > h2 { font-size: 25px; line-height: 1.2; letter-spacing: -.02em; }
+  .feat__txt h2 { font-size: 25px !important; line-height: 1.2 !important; }
+  .safe__head h2 { font-size: 28px; line-height: 1.16; }
+  .end h2 { font-size: 30px; line-height: 1.14; }
+  /* buttons: same width, stacked */
+  .prod__btns, .phero__btns, .safe__btns, .end .btns { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
+  .prod__btns .btn, .phero__btns .btn, .safe__btns .btn, .end .btns .btn { justify-content: center; width: 100%; }
+  /* names strip: soft edges, no cut-off words */
+  .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .marquee b { font-size: 16px; padding: 0 22px; }
+  /* old way / new way: one swipeable row of cards instead of a long stack */
+  .fixes { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin: 0 -32px 48px; padding: 6px 32px 22px; scroll-padding-inline: 32px; }
+  .fixes::after { content: ""; flex: 0 0 20px; }
+  .fixes::-webkit-scrollbar { display: none; }
+  .fix { flex: 0 0 82%; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 0; }
+  .fix__glow { display: none; }
+  .fix__old { order: 0; padding: 0 4px; background: none; border: 0; gap: 8px; }
+  .fix__old::before { width: 18px; height: 18px; font-size: 13px; }
+  .fix s { font-size: 14px; }
+  .fix__new { order: 1; flex: 1; align-items: flex-start; flex-direction: column; gap: 14px; padding: 20px 18px; }
+  .fix p { font-size: 15.5px; line-height: 1.45; }
+  /* price cards: smaller card picture */
+  .vcard { width: 160px; }
+  /* hero ribbon: a bigger sweep across the top, like the computer version */
+  .hero .ribbon { height: 560px; opacity: 1; }
+  .phero h1 { font-size: 30px; line-height: 1.14; }
+  /* drawn booking phone: room name gets the full width, price underneath */
+  .tphone { width: 240px; }
+  .tphone__room { grid-template-columns: 34px 1fr; gap: 4px 10px; }
+  .tphone__room i { width: 34px; height: 34px; grid-row: span 2; }
+  .tphone__room > :last-child { grid-column: 2; font-weight: 600; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rc__f, .rc__ok, .inv__l, .inv__stamp, .tphone__room, .rcal__bk, .rcal__note, .chat__b, .tcal__d { opacity: 1 !important; transform: none !important; animation: none !important; } .inv__stamp { transform: rotate(-12deg) !important; } .rcal__try { display: none; }
   .tile__art--flow::before, .end::before { animation: none; }

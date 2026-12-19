@@ -64,7 +64,7 @@
     for (var i = 0; i < N; i++) { var t = i / (N - 1), g = ctx.createLinearGradient(0, -30, 0, H + 30);
       g.addColorStop(0, mix(TOP, t)); g.addColorStop(.5, mix(TOP, t)); g.addColorStop(1, mix(BOT, t)); G.push(g); } }
   function curve(t, s) {
-    var sway = Math.sin(s * .9) * .022, fold = Math.sin(s * .6 + t * 1.3) * .055, wv = Math.sin(s * 1.25 + t * 2.1) * .032, L = W < 760 ? .5 : .38;
+    var sway = Math.sin(s * .9) * .022, fold = Math.sin(s * .6 + t * 1.3) * .055, wv = Math.sin(s * 1.25 + t * 2.1) * .032, L = W < 760 ? .3 : .38;
     return [W * (L + .46 * t + sway), -30,
             W * (L - .1 + .8 * t + wv + sway * .5), H * (.3 + fold * .6),
             W * (1.05 - .1 * t - wv * .6), H * (.5 + .14 * t - fold * .5),
