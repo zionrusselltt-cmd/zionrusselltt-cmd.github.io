@@ -58,7 +58,11 @@
   TOP.forEach(function (a) { a[1] = hex(a[1]); }); BOT.forEach(function (a) { a[1] = hex(a[1]); });
   function mix(st, t) { for (var i = 1; i < st.length; i++) if (t <= st[i][0]) { var a = st[i-1], b = st[i], k = (t - a[0]) / (b[0] - a[0]);
       return "rgb(" + [0,1,2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * k); }).join(",") + ")"; } return "rgb(" + st[st.length-1][1].join(",") + ")"; }
-  function size() { var d = Q; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  var G = [], N;
+  function size() { var d = Q; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    N = W < 760 ? 56 : 84; G = [];
+    for (var i = 0; i < N; i++) { var t = i / (N - 1), g = ctx.createLinearGradient(0, -30, 0, H + 30);
+      g.addColorStop(0, mix(TOP, t)); g.addColorStop(.5, mix(TOP, t)); g.addColorStop(1, mix(BOT, t)); G.push(g); } }
   function curve(t, s) {
     var sway = Math.sin(s * .9) * .022, fold = Math.sin(s * .6 + t * 1.3) * .055, wv = Math.sin(s * 1.25 + t * 2.1) * .032, L = W < 760 ? .5 : .38;
     return [W * (L + .46 * t + sway), -30,
@@ -68,25 +72,21 @@
   }
   function line(c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); ctx.stroke(); }
   function draw(time) {
-    var s = time * .00034, N = W < 760 ? 70 : 110, crease = .56 + Math.sin(s * .8) * .12;
-    ctx.clearRect(0, 0, W, H); ctx.lineCap = "round"; ctx.globalAlpha = .55;
-    for (var i = 0; i < N; i++) {
-      var t = i / (N - 1), c = curve(t, s), g = ctx.createLinearGradient(c[0], c[1], c[6], c[7]);
-      g.addColorStop(0, mix(TOP, t)); g.addColorStop(.5, mix(TOP, t)); g.addColorStop(1, mix(BOT, t));
-      ctx.strokeStyle = g; ctx.lineWidth = W / N * 2.6; line(c);
-    }
+    var s = time * .00034, crease = .56 + Math.sin(s * .8) * .12;
+    ctx.clearRect(0, 0, W, H); ctx.lineCap = "round"; ctx.globalAlpha = .55; ctx.lineWidth = W / N * 2.6;
+    for (var i = 0; i < N; i++) { ctx.strokeStyle = G[i]; line(curve(i / (N - 1), s)); }
     ctx.strokeStyle = "#fff"; ctx.lineWidth = .8;
     for (var j = 0; j < N; j += 2) { var u = j / (N - 1), dd = u - crease;
       ctx.globalAlpha = .05 + .38 * Math.exp(-dd * dd / .006); line(curve(u + .002, s)); }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = fade; ctx.fillRect(0, H * .68, W, H * .32); ctx.globalCompositeOperation = "source-over";
   }
   var fade; function mkFade() { fade = ctx.createLinearGradient(0, H * .68, 0, H * .98); fade.addColorStop(0, "rgba(0,0,0,0)"); fade.addColorStop(1, "rgba(0,0,0,1)"); }
-  var on = true, start = performance.now(), last = 0;
-  function loop(t) { if (on) { draw(t - start); last = t - start; } requestAnimationFrame(loop); }
+  var on = false, start = performance.now(), last = 0;
+  var prev = 0; /* the ribbon moves slowly, so 30 redraws a second look the same and leave room for smooth scrolling */
+  function loop(t) { if (!on) return; if (t - prev > 30) { prev = t; draw(t - start); last = t - start; } requestAnimationFrame(loop); }
   size(); mkFade(); draw(0);
   addEventListener("resize", function () { size(); mkFade(); draw(last); });
-  new IntersectionObserver(function (e) { on = e[0].isIntersecting; }).observe(cv);
-  if (!reduce) requestAnimationFrame(loop);
+  if (!reduce) new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(cv);
 })();
 
 /* Ribbon bands further down the page: the same silky ribbon, sweeping across. */
@@ -106,8 +106,12 @@
   [].forEach.call(bands, function (cv, n) {
     var box = cv.parentNode, ctx = cv.getContext("2d", { alpha: true }), W, H, on = false, last = 0;
     var pal = PAL[box.getAttribute("data-pal") || def] || PAL.all, flip = box.getAttribute("data-dir") === "l", ph = n * 1.7;
+    var G = [], N;
     function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, W * Q); cv.height = Math.max(1, H * Q);
-      if (flip) ctx.setTransform(-Q, 0, 0, Q, W * Q, 0); else ctx.setTransform(Q, 0, 0, Q, 0, 0); }
+      if (flip) ctx.setTransform(-Q, 0, 0, Q, W * Q, 0); else ctx.setTransform(Q, 0, 0, Q, 0, 0);
+      N = W < 760 ? 44 : 70; G = [];
+      for (var i = 0; i < N; i++) { var t = i / (N - 1), g = ctx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, mix(pal[0], t)); g.addColorStop(.55, mix(pal[0], 1 - t * .6)); g.addColorStop(1, mix(pal[1], t)); G.push(g); } }
     function curve(t, s) {
       var d = t - .5, m = H * .5, sp = H * .36;
       return [-40, m + d * sp * 1.1 + H * Math.sin(s * .7 + t * 1.4 + ph) * .05,
@@ -117,19 +121,16 @@
     }
     function line(c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); ctx.stroke(); }
     function draw(time) {
-      var s = time * .00034, N = W < 760 ? 56 : 90, crease = .5 + Math.sin(s * .8 + ph) * .14;
-      ctx.clearRect(-W, 0, W * 3, H); ctx.lineCap = "round"; ctx.globalAlpha = .55;
-      for (var i = 0; i < N; i++) {
-        var t = i / (N - 1), c = curve(t, s), g = ctx.createLinearGradient(0, 0, W, 0);
-        g.addColorStop(0, mix(pal[0], t)); g.addColorStop(.55, mix(pal[0], 1 - t * .6)); g.addColorStop(1, mix(pal[1], t));
-        ctx.strokeStyle = g; ctx.lineWidth = H * .72 / N * 2.4; line(c);
-      }
+      var s = time * .00034, crease = .5 + Math.sin(s * .8 + ph) * .14;
+      ctx.clearRect(-W, 0, W * 3, H); ctx.lineCap = "round"; ctx.globalAlpha = .55; ctx.lineWidth = H * .72 / N * 2.4;
+      for (var i = 0; i < N; i++) { ctx.strokeStyle = G[i]; line(curve(i / (N - 1), s)); }
       ctx.strokeStyle = "#fff"; ctx.lineWidth = .8;
       for (var j = 0; j < N; j += 2) { var u = j / (N - 1), dd = u - crease;
         ctx.globalAlpha = .05 + .38 * Math.exp(-dd * dd / .006); line(curve(u + .002, s)); }
       ctx.globalAlpha = 1;
     }
-    function loop(t) { if (on) { last = t; draw(t); requestAnimationFrame(loop); } }
+    var prev = 0;
+    function loop(t) { if (!on) return; if (t - prev > 30) { prev = t; last = t; draw(t); } requestAnimationFrame(loop); }
     size(); draw(ph * 1000);
     addEventListener("resize", function () { size(); draw(last || ph * 1000); });
     if (!reduce) new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(cv);
