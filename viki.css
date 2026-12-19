@@ -774,6 +774,16 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
 .form input, .form select, .form textarea { width: 100%; min-width: 0; box-sizing: border-box; }
 @media (max-width: 760px) { .form { grid-template-columns: minmax(0, 1fr); } }
 
+
+/* ribbon bands further down every page */
+.rband { position: relative; height: clamp(150px, 17vw, 260px); pointer-events: none; overflow: hidden; }
+.rband canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); mask-image: linear-gradient(180deg, transparent, #000 26%, #000 74%, transparent); }
+.end .rband--end { position: absolute; left: 0; right: 0; bottom: 0; z-index: -1; height: clamp(170px, 19vw, 300px); }
+.end .rband--end canvas { -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 40%, #000 80%, transparent); }
+.end:has(.rband--end) { padding-bottom: clamp(210px, 22vw, 340px); }
+.end:has(.rband--end)::before { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .rc__f, .rc__ok, .inv__l, .inv__stamp, .tphone__room, .rcal__bk, .rcal__note, .chat__b, .tcal__d { opacity: 1 !important; transform: none !important; animation: none !important; } .inv__stamp { transform: rotate(-12deg) !important; } .rcal__try { display: none; }
   .tile__art--flow::before, .end::before { animation: none; }

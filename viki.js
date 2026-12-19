@@ -89,6 +89,53 @@
   if (!reduce) requestAnimationFrame(loop);
 })();
 
+/* Ribbon bands further down the page: the same silky ribbon, sweeping across. */
+(function () {
+  var bands = document.querySelectorAll(".rband canvas"); if (!bands.length) return;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, Q = .5;
+  function hex(h) { return [parseInt(h.substr(1,2),16), parseInt(h.substr(3,2),16), parseInt(h.substr(5,2),16)]; }
+  function st(a) { return a.map(function (x) { return [x[0], hex(x[1])]; }); }
+  var PAL = {
+    all: [st([[0,"#CFE6FF"],[.18,"#8EC5FF"],[.36,"#2F6BEA"],[.52,"#1FA3B8"],[.66,"#3FD0C9"],[.82,"#FFC14D"],[1,"#FF9A6B"]]), st([[0,"#5B8DEF"],[.3,"#1FA3B8"],[.5,"#0F7B6C"],[.66,"#3FD0C9"],[.84,"#FF7A59"],[1,"#FFC14D"]])],
+    books: [st([[0,"#D6EAFF"],[.25,"#8EC5FF"],[.5,"#2F6BEA"],[.7,"#5B8DEF"],[.86,"#FFC14D"],[1,"#FFE0A3"]]), st([[0,"#2F6BEA"],[.45,"#8EC5FF"],[.75,"#FFC14D"],[1,"#FF9A6B"]])],
+    stay: [st([[0,"#C9F3EA"],[.25,"#3FD0C9"],[.5,"#0F7B6C"],[.68,"#19A39A"],[.85,"#FF7A59"],[1,"#FFD3C4"]]), st([[0,"#0F7B6C"],[.45,"#3FD0C9"],[.75,"#FF7A59"],[1,"#FFC14D"]])]
+  };
+  function mix(s, t) { for (var i = 1; i < s.length; i++) if (t <= s[i][0]) { var a = s[i-1], b = s[i], k = (t - a[0]) / (b[0] - a[0]);
+      return "rgb(" + [0,1,2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * k); }).join(",") + ")"; } return "rgb(" + s[s.length-1][1].join(",") + ")"; }
+  var bc = document.body.className, def = /pg-books/.test(bc) ? "books" : /pg-stay/.test(bc) ? "stay" : "all";
+  [].forEach.call(bands, function (cv, n) {
+    var box = cv.parentNode, ctx = cv.getContext("2d", { alpha: true }), W, H, on = false, last = 0;
+    var pal = PAL[box.getAttribute("data-pal") || def] || PAL.all, flip = box.getAttribute("data-dir") === "l", ph = n * 1.7;
+    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.max(1, W * Q); cv.height = Math.max(1, H * Q);
+      if (flip) ctx.setTransform(-Q, 0, 0, Q, W * Q, 0); else ctx.setTransform(Q, 0, 0, Q, 0, 0); }
+    function curve(t, s) {
+      var d = t - .5, m = H * .5, sp = H * .36;
+      return [-40, m + d * sp * 1.1 + H * Math.sin(s * .7 + t * 1.4 + ph) * .05,
+              W * .3, m + d * sp * 2.0 + H * Math.sin(s * .9 + ph) * .14,
+              W * .68, m + d * sp * .45 + H * Math.sin(s * .8 + 1 + ph) * .14,
+              W + 40, m + d * sp * 1.5 + H * Math.sin(s * .5 + 2 + t + ph) * .06];
+    }
+    function line(c) { ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.bezierCurveTo(c[2], c[3], c[4], c[5], c[6], c[7]); ctx.stroke(); }
+    function draw(time) {
+      var s = time * .00034, N = W < 760 ? 56 : 90, crease = .5 + Math.sin(s * .8 + ph) * .14;
+      ctx.clearRect(-W, 0, W * 3, H); ctx.lineCap = "round"; ctx.globalAlpha = .55;
+      for (var i = 0; i < N; i++) {
+        var t = i / (N - 1), c = curve(t, s), g = ctx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, mix(pal[0], t)); g.addColorStop(.55, mix(pal[0], 1 - t * .6)); g.addColorStop(1, mix(pal[1], t));
+        ctx.strokeStyle = g; ctx.lineWidth = H * .72 / N * 2.4; line(c);
+      }
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = .8;
+      for (var j = 0; j < N; j += 2) { var u = j / (N - 1), dd = u - crease;
+        ctx.globalAlpha = .05 + .38 * Math.exp(-dd * dd / .006); line(curve(u + .002, s)); }
+      ctx.globalAlpha = 1;
+    }
+    function loop(t) { if (on) { last = t; draw(t); requestAnimationFrame(loop); } }
+    size(); draw(ph * 1000);
+    addEventListener("resize", function () { size(); draw(last || ph * 1000); });
+    if (!reduce) new IntersectionObserver(function (e) { var was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(cv);
+  });
+})();
+
 /* Contact forms: open an email (or WhatsApp) with the message filled in, then show a real thank-you. */
 (function () {
   var EMAIL = "info@vikisystems.live", WA = "18687877871";
