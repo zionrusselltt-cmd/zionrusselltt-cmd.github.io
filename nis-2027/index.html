@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../viki.css?v=20261218i">
+<link rel="stylesheet" href="../viki.css?v=20261218n">
 <style>
 #main { --irid-d: linear-gradient(125deg, #1F55D6, #2F6BEA 25%, #5B8DEF 45%, #E39A12 65%, #2F6BEA 85%, #1F55D6); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -45,6 +45,7 @@
 @media (max-width: 1100px) { .split2 { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 760px) { .stats { grid-template-columns: 1fr; gap: 14px; } .stats > div { padding: 24px; } .sources { padding-bottom: 72px; } }
 </style>
+<link rel="stylesheet" href="../viki-books.css?v=20261218a">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="pg-books">
@@ -76,10 +77,16 @@
       <div><b>4 Jan</b><span>The change starts on Monday 4 January 2027.</span></div>
       <div><b>16</b><span>Earnings classes. The classes and their earnings bands stay the same.</span></div>
     </div>
+    <div class="nis-rate bkg rise" style="margin-top:24px">
+      <div class="nis-rate__head"><h3>The total rate, before and after</h3><span class="nis-up">Up 3 points, from 16.2% to 19.2%</span></div>
+      <div class="nis-row nis-row--old"><span>2026</span><div class="nis-bar"><div class="nis-fill" style="--t:16.2;--dl:.2s"><i style="--w:10.8">Employer about 10.8%</i><i style="--w:5.4">Employee 5.4%</i></div></div><b><span data-to="16.2" data-dec="1">16.2</span>%</b></div>
+      <div class="nis-row nis-row--new"><span>2027</span><div class="nis-bar"><div class="nis-fill" style="--t:19.2;--dl:.6s"><i style="--w:12.8">Employer about 12.8%</i><i style="--w:6.4">Employee 6.4%</i></div></div><b><span data-to="19.2" data-dec="1" data-wait="400">19.2</span>%</b></div>
+      <div class="nis-scale"><span></span><div><span>0%</span><span>5%</span><span>10%</span><span>15%</span><span>20%</span></div><span></span></div>
+    </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="what-h">
+<section class="sec wash" aria-labelledby="what-h">
   <div class="wrap guide">
     <h2 id="what-h" class="rise">What changes. <span>Only the amount paid for each class goes up.</span></h2>
     <div class="prose rise">
@@ -88,7 +95,7 @@
       <h3>Example: the top class</h3>
       <p>Class XVI covers weekly earnings of TT$3,138 or more (monthly earnings of TT$13,600 or more). The weekly contribution for one employee changes like this:</p>
     </div>
-    <div class="cmp-wrap rise">
+    <div class="nis-cmp"><div class="cmp-wrap rise">
       <table class="cmp">
         <thead><tr><th scope="col">Each week, TT$</th><th scope="col">2026</th><th scope="col">2027</th><th scope="col">Increase</th></tr></thead>
         <tbody>
@@ -97,7 +104,13 @@
           <tr><th scope="row">Total</th><td>508.50</td><td>602.40</td><td>+93.90</td></tr>
         </tbody>
       </table>
-    </div>
+    </div><div class="nis-chart bkg rise" aria-hidden="true">
+        <div class="nis-chart__leg"><span><i></i>2026</span><span><i class="n"></i>2027</span><span style="margin-left:auto">TT$ each week, class XVI</span></div>
+        <div class="nis-cols">
+          <div class="nis-grp"><div class="nis-bars"><div class="nis-bw" style="--v:169.5;--n:0"><span>169.50</span><i></i></div><div class="nis-bw n" style="--v:200.8;--n:1"><span>200.80</span><i></i></div></div><p>Employee</p></div>
+          <div class="nis-grp"><div class="nis-bars"><div class="nis-bw" style="--v:339.0;--n:2"><span>339.00</span><i></i></div><div class="nis-bw n" style="--v:401.6;--n:3"><span>401.60</span><i></i></div></div><p>Employer</p></div>
+        </div>
+      </div></div>
     <div class="prose rise">
       <p class="meta" style="margin-top:14px">Figures from the NIBTT contribution tables for 5 January 2026 and 4 January 2027.</p>
 
@@ -108,10 +121,23 @@
       <p>Contributions for a month are due by the last day of that month. NIBTT allows payment up to the 15th of the following month. After the 15th, NIBTT charges a 25% penalty, and interest after that. Hand in the NI 184 and NI 187 forms with your payment.</p>
       <p>PAYE is separate: it is due to the Board of Inland Revenue by the 15th of the following month.</p>
     </div>
+    <div class="nis-time bkg rise">
+      <h3>January 2027, step by step</h3>
+      <div class="nis-track">
+        <div class="nis-line"><span class="p"></span><span class="z"></span></div>
+        <div class="nis-pt up l" style="--x:5.9%;--dl:.3s"><div><b>Mon 4 Jan</b>The new rate starts</div></div>
+        <div class="nis-pt sm dn" style="--x:19.6%;--dl:.55s"><div><b>Mon 11 Jan</b>New rate</div></div>
+        <div class="nis-pt sm dn" style="--x:33.3%;--dl:.8s"><div><b>Mon 18 Jan</b>New rate</div></div>
+        <div class="nis-pt sm dn" style="--x:47.1%;--dl:1.05s"><div><b>Mon 25 Jan</b>New rate</div></div>
+        <div class="nis-pt up" style="--x:58.8%;--dl:1.3s"><div><b>31 Jan</b>January contributions due</div></div>
+        <div class="nis-pt up r red" style="--x:88.2%;--dl:1.6s"><div><b>15 Feb</b>Last day for January NIS. PAYE due to the BIR.</div></div>
+        <p class="nis-pen">After the 15th, NIBTT charges a 25% penalty, and interest after that.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="sec sec--panel" id="checklist" aria-labelledby="check-h">
+<section class="sec sec--panel wash wash--left" id="checklist" aria-labelledby="check-h">
   <div class="wrap">
     <h2 id="check-h" class="rise">Your checklist. <span>Four things to do before the first pay run in January.</span></h2>
     <ol class="steps rise">
@@ -123,7 +149,7 @@
   </div>
 </section>
 
-<section class="sec" id="viki" aria-label="VIKI Books">
+<section class="sec wash" id="viki" aria-label="VIKI Books">
   <div class="wrap split2">
     <div class="rise">
       <img class="logo" src="../assets/brand/viki-books-logo-dark.svg" alt="VIKI Books" width="137" height="28">
@@ -135,7 +161,7 @@
       </div>
       <p class="note">7 days free. No card needed.</p>
     </div>
-    <div class="shot shot--ui rise"><div class="pane pane--still"><div class="ui">
+    <div class="shot shot--ui bk-mesh rise"><div class="pane pane--still"><div class="ui">
           <div class="ui__top"><h4>Staff · December</h4><span class="k">3 things to do</span></div>
           <div class="seq">
             <div class="ln" style="--i:0"><span>Pay your staff</span><span class="badge badge--b">Every 2 weeks</span></div>
@@ -178,6 +204,7 @@
   <div class="foot__base"><span>&copy; 2026 VIKI Systems. Trinidad and Tobago.</span><span>Made here, supported here.</span></div>
 </div></footer>
 
-<script src="../viki.js?v=20261218c"></script>
+<script src="../viki.js?v=20261218m"></script>
+<script src="../viki-books.js?v=20261218a"></script>
 </body>
 </html>
