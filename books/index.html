@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../viki.css?v=20261218g">
+<link rel="stylesheet" href="../viki.css?v=20261218i">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="pg-books">
@@ -59,21 +59,100 @@
     </div>
     <p class="see rise">See the real screens</p>
     <div class="tabs rise" data-tabs>
-      <div class="tablist" role="tablist" aria-label="What VIKI Books looks like">
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Know where you stand</b><span>Money in the bank, who owes you and when VAT is due. Every morning.</span></button>
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Payroll in minutes</b><span>Take-home pay and what goes to the government, worked out every pay run. Payslips emailed or printed, and a salary list for your bank.</span></button>
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Your NIS forms, filled in</b><span>NI 184 and NI 187 come straight from your pay runs, with the NIB online upload file. TD4s at year end too.</span></button>
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Your VAT return, every box filled</b><span>Laid out like the BIR form. Check it, enter it on e-Tax by the 25th, done.</span></button>
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Snap a receipt, VIKI reads it</b><span>Take a photo. VIKI fills in the supplier, the date and the VAT. You check it and save.</span></button>
-        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Your bank, matched in one click</b><span>Import your bank statement. VIKI finds each payment in your books, and you accept them all at once.</span></button>
+      <div class="tablist" role="tablist" aria-label="What VIKI Books does for your business">
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Know your money every morning</b><span>Today shows what is in the bank, who owes you, what you owe, and the one thing to do first.</span></button>
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Send invoices and get paid</b><span>VAT invoices with your logo. Record the payment when it comes in, and send reminders when it doesn't.</span></button>
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Match your bank</b><span>Match every bank line to a sale or a bill, and see what is still left to check.</span></button>
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Pay your staff</b><span>Payroll with NIS, PAYE and health surcharge worked out. The new NIS rate starts by itself on 4 January 2027.</span></button>
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>File VAT on time</b><span>Your VAT return laid out box by box like the BIR VAT 101, with the due date in front of you.</span></button>
+        <button class="tab" role="tab"><i class="bar"><i></i></i><b>Hand over the year-end pack</b><span>Profit and loss, balance sheet, cash flow and notes in one PDF for your accountant.</span></button>
       </div>
-      <div class="screen screen--shots">
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-today-dashboard.jpg" width="2000" height="1125" loading="lazy" alt="The VIKI Books Today screen with money in the bank, money owed and what is due"></div>
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-payroll.jpg" width="2000" height="1125" loading="lazy" alt="A VIKI Books pay run with NIS, PAYE and health surcharge worked out"></div>
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-ni184.jpg" width="2000" height="1125" loading="lazy" alt="The NI 184 form filled in by VIKI Books from the pay runs"></div>
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-vat-return.jpg" width="2000" height="1125" loading="lazy" alt="A VAT return in VIKI Books laid out box by box like the BIR form"></div>
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-read-receipts.jpg" width="1400" height="788" loading="lazy" alt="Read receipts in VIKI Books filling in an expense from a receipt photo"></div>
-        <div class="pane" role="tabpanel"><img class="shot" src="../assets/products/books/books-bank-matching.jpg" width="2000" height="1125" loading="lazy" alt="Bank matching in VIKI Books with each bank line matched to a payment"></div>
+      <div class="screen">
+        <!-- 1 Today -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><span class="dot">CC</span><h4>Good morning, Dexter</h4><span class="k">Coral Cove Guest House</span></div>
+          <div class="seq">
+            <p class="k" style="--i:0">Money in the bank · 6 accounts</p>
+            <p class="money" style="--i:1;font-size:38px;font-weight:500"><small>TT$</small><span data-count="668888">668,888</span><sup>.12</sup></p>
+            <p style="--i:2;color:#0E8A5F;font-size:12px">↑ TT$19,052.29 more than last month</p>
+          </div>
+          <svg class="spark" viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BEA" stop-opacity=".18"/><stop offset="1" stop-color="#2F6BEA" stop-opacity="0"/></linearGradient></defs><path class="a" fill="url(#sg1)" d="M0 74 C60 70 90 32 150 36 S240 48 300 42 S400 30 450 26 S530 14 560 8 L560 90 L0 90Z"/><path class="l" d="M0 74 C60 70 90 32 150 36 S240 48 300 42 S400 30 450 26 S530 14 560 8"/></svg>
+          <div class="big3 seq" style="margin-top:10px">
+            <div style="--i:4"><p class="k">Owed to you</p><p class="money">TT$97,465.65</p></div>
+            <div style="--i:5"><p class="k">You owe</p><p class="money">TT$31,231.37</p></div>
+            <div style="--i:6"><p class="k">Profit this year</p><p class="money">TT$300,869.24</p></div>
+          </div>
+          <div class="float2" style="right:-18px;bottom:-26px;width:290px"><p class="k"><b style="color:#B4530A;font-weight:600">Do this first</b> · most urgent of 10</p><p style="font-weight:600;font-size:13px;margin-top:3px">Pay CoolBreeze Air Conditioning Ltd</p><p class="k">BILL-1079 · TT$1,238.94 · 16 days late</p><p style="margin-top:10px;display:flex;gap:6px"><span class="pill pill--p">Pay now</span><span class="pill">Next one</span></p></div>
+        </div></div>
+        <!-- 2 Invoice -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><span class="dot">CC</span><h4>Tax invoice INV-1035</h4><span class="k">Due 4 Feb 2027</span></div>
+          <span class="stamp">PAID</span>
+          <div class="seq">
+            <p class="k" style="--i:0">Coral Cove Guest House Limited · VAT registration no. 160412</p>
+            <div class="ln" style="--i:1;margin-top:10px"><span>Event hosting and room block</span><span class="money">5,723.39</span></div>
+            <div class="ln" style="--i:2"><span class="k">Subtotal</span><span class="money">TT$5,723.39</span></div>
+            <div class="ln" style="--i:3"><span class="k">VAT 12.5%</span><span class="money">TT$715.42</span></div>
+            <div class="ln" style="--i:4"><b>Total</b><b class="money" style="font-size:18px">TT$6,438.81</b></div>
+            <p style="--i:5;display:flex;gap:6px;margin-top:12px"><span class="pill pill--p pulse">Record a payment</span><span class="pill">Send</span><span class="pill">Print or save as PDF</span></p>
+          </div>
+          <div class="float2" style="left:-22px;bottom:-30px;width:230px"><p class="k">Payment reminders</p><p style="font-weight:600;margin-top:2px">Late invoices in one list</p><p class="k" style="margin-top:4px">Remind the customer from there</p></div>
+        </div></div>
+        <!-- 3 Bank -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><h4>Bank and cash</h4><span class="k">Match and reconcile</span></div>
+          <div class="seq">
+            <div class="ln" style="--i:0"><span><b style="font-weight:600">Republic Bank · operating (TT$)</b><br><span class="k">Reconciled to 30 Nov 2026</span></span><span class="money">TT$322,097.01</span></div>
+            <div class="ln" style="--i:1"><span><b style="font-weight:600">Republic Bank · US$ account</b><br><span class="k">Reconciled to 30 Nov 2026</span></span><span class="money">US$35,240.35</span></div>
+            <div class="ln" style="--i:2"><span><b style="font-weight:600">First Citizens · savings</b><br><span class="k">Reconciled to 30 Nov 2026</span></span><span class="money">TT$94,711.89</span></div>
+          </div>
+          <p class="k" style="margin-top:16px">Bank lines to match</p>
+          <div class="ln"><span>7 Dec · Deposit DEP-1053</span><span class="flip" style="--d:1.2s"><span class="a badge badge--o">To match</span><span class="b badge">Matched ✓</span></span></div>
+          <div class="ln"><span>9 Dec · Card sales</span><span class="flip" style="--d:2s"><span class="a badge badge--o">To match</span><span class="b badge">Matched ✓</span></span></div>
+          <div class="ln"><span>11 Dec · CoolBreeze Air Conditioning</span><span class="flip" style="--d:2.8s"><span class="a badge badge--o">To match</span><span class="b badge">Matched ✓</span></span></div>
+        </div></div>
+        <!-- 4 Payroll -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><h4>Staff · December</h4><span class="k">3 things to do</span></div>
+          <div class="seq">
+            <div class="ln" style="--i:0"><span>Pay your staff</span><span class="badge badge--b">Every 2 weeks</span></div>
+            <div class="ln" style="--i:1"><span>Pay NIS to NIBTT</span><span class="money">TT$623.16</span></div>
+            <div class="ln" style="--i:2"><span>Pay PAYE and health surcharge to the BIR</span><span class="money">TT$33.00</span></div>
+          </div>
+          <div class="float2" style="right:-20px;top:-30px;width:230px">
+            <p class="k">NIS rate</p>
+            <p class="money" style="font-size:28px;font-weight:500"><span class="flip" style="--d:2.2s"><span class="a">16.2%</span><span class="b" style="color:var(--books)">19.2%</span></span></p>
+            <p class="k">Switches by itself on 4 January 2027.</p>
+          </div>
+        </div></div>
+        <!-- 5 VAT -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><h4>VAT return (VAT 101)</h4><span class="badge badge--o">Not filed yet</span></div>
+          <div class="seq">
+            <p class="k" style="--i:0">1 Nov 2026 to 31 Dec 2026 · Due with payment by 25 Jan 2027</p>
+            <div class="ln" style="--i:1;margin-top:8px"><span>Box 1 · Value of all supplies made</span><span class="money">TT$203,371.64</span></div>
+            <div class="ln" style="--i:2"><span>Box 3 · Total supplies</span><span class="money">TT$203,371.64</span></div>
+            <div class="ln" style="--i:3"><span>Box 5 · VAT on taxable supplies (12.5%)</span><span class="money">TT$25,583.93</span></div>
+          </div>
+          <p class="k" style="margin-top:14px">VAT registration limit · taxable sales, last 12 months</p>
+          <div class="bars"><i style="--h:18%;--n:0"></i><i style="--h:26%;--n:1"></i><i style="--h:33%;--n:2"></i><i style="--h:40%;--n:3"></i><i style="--h:47%;--n:4"></i><i style="--h:55%;--n:5"></i><i style="--h:62%;--n:6"></i><i style="--h:70%;--n:7"></i><i style="--h:76%;--n:8"></i><i style="--h:84%;--n:9"></i><i style="--h:92%;--n:10"></i><i style="--h:98%;--n:11"></i></div>
+          <p class="k" style="margin-top:6px">The limit is TT$600,000.00</p>
+        </div></div>
+        <!-- 6 Year-end pack -->
+        <div class="pane" role="tabpanel"><div class="ui">
+          <div class="ui__top"><span class="dot">CC</span><h4>Year-end pack · 2025</h4><span class="k">Prepared by Ramdial &amp; Associates</span></div>
+          <div class="seq">
+            <div class="ln" style="--i:0"><span>1. Profit and loss</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:1"><span>2. Balance sheet</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:2"><span>3. Cash flow statement</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:3"><span>4. Trial balance</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:4"><span>5. Money customers owe you</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:5"><span>6. Money you owe suppliers</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:6"><span>7. Fixed asset register</span><span class="k">✓</span></div>
+            <div class="ln" style="--i:7"><span>8. Notes to the financial statements</span><span class="k">✓</span></div>
+            <p style="--i:8;margin-top:12px"><span class="pill pill--p pulse">Print or save as PDF</span></p>
+          </div>
+        </div></div>
       </div>
     </div>
     <p class="sample rise">These screens use sample data from VIKI Books.</p>
@@ -119,10 +198,15 @@
       <div class="fix rise" style="--fd:270ms"><div class="fix__old"><s>Paying for clients you are not working on.</s></div><i class="fix__arw" aria-hidden="true"><svg viewBox="0 0 16 10"><path d="M0 5h13M9 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i><span class="fix__glow" aria-hidden="true"></span><div class="fix__new"><i class="fix__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6v12 M15 6v12"/></svg></i><p>Pause a client and they come off your bill until you start again.</p></div></div>
     </div>
     <div class="split">
-      <figure class="shotcard rise">
-        <h3>Every client on one page. <span>Combined reports, review and year-end, with your firm's name on them.</span></h3>
-        <img src="../assets/products/books/books-firm-clients.jpg" width="2000" height="1125" loading="lazy" alt="The VIKI Books firm view with every client company on one page">
-      </figure>
+      <article class="cardx rise">
+        <h3>Every client in one place. <span>Your firm gets its own view of all the companies you look after.</span></h3>
+        <div class="art"><div class="ui live">
+          <h4 style="margin-bottom:8px">Ramdial &amp; Associates · clients</h4>
+          <div class="ln"><span>Coral Cove Guest House</span><span class="flip" style="--d:1.5s"><span class="a badge badge--o">VAT due 25 Jan</span><span class="b badge">VAT ready</span></span></div>
+          <div class="ln"><span>Client company 2</span><span class="badge">Up to date</span></div>
+          <div class="ln"><span>Client company 3</span><span class="badge badge--b">Payroll this week</span></div>
+        </div></div>
+      </article>
       <article class="cardx rise">
         <h3>TT$79 a month per client. <span>If a client wants Read receipts, add TT$59, so that client is TT$138 a month.</span></h3>
         <div class="art"><div class="ui live firmprice">
@@ -141,7 +225,7 @@
 <section class="sec sec--panel" aria-labelledby="film-h">
   <div class="wrap">
     <div class="film">
-      <a class="film__pic rise" href="https://youtu.be/DyGMU4hZ6CI" target="_blank" rel="noopener"><img src="../assets/products/books/books-course.jpg" width="1280" height="720" loading="lazy" alt="The VIKI Books course video"><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></a>
+      <a class="film__pic rise" href="https://youtu.be/DyGMU4hZ6CI" target="_blank" rel="noopener"><span class="film__cover" role="img" aria-label="The VIKI Books course video, 19 minutes"><span class="film__glow" aria-hidden="true"></span><span class="film__txt"><img src="../assets/brand/viki-mark-flat-white.svg" alt="" width="34" height="34"><b>The full course</b><em>19 minutes</em><small>Bank, invoices, payroll, NIS, PAYE, VAT and switching from your old system</small></span></span><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></a>
       <div class="rise">
         <h3 id="film-h">See the whole system in 19 minutes.</h3>
         <p>Bank, invoices, payroll, NIS, PAYE, VAT, and switching from your old system. One short video, start to finish.</p>
@@ -212,6 +296,6 @@
   <div class="foot__base"><span>&copy; 2026 VIKI Systems. Trinidad and Tobago.</span><span>Made here, supported here.</span></div>
 </div></footer>
 
-<script src="../viki.js?v=20261218b"></script>
+<script src="../viki.js?v=20261218c"></script>
 </body>
 </html>

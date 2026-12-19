@@ -608,7 +608,25 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
 @media (max-width: 1100px) { .safe__grid { grid-template-columns: 1fr 1fr; } .safe__card, .safe__card:nth-child(n+4) { grid-column: auto; } .safe__card:last-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .safe__grid { grid-template-columns: 1fr; gap: 14px; } .safe__card:last-child { grid-column: auto; } .safe__card { padding: 24px 22px; } .safe__glow { width: 520px; height: 520px; } }
 
+
+/* ================= drawn video cover + drawn screen on guide pages ================= */
+.film__cover { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #061B31; isolation: isolate; }
+.film__glow { position: absolute; z-index: -1; inset: -40% -20% -40% 30%; border-radius: 50%; filter: blur(50px); opacity: .7;
+  background: conic-gradient(from 0deg, #2F6BEA, #8EC5FF, #FFC14D, #2F6BEA); animation: safespin 24s linear infinite; }
+.film__txt { position: absolute; left: 8%; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; max-width: 46%; color: #fff; text-align: left; }
+.film__txt img { width: 34px; height: 34px; }
+.film__txt b { font-size: clamp(26px, 2.6vw, 42px); font-weight: 500; letter-spacing: -.025em; line-height: 1.05; }
+.film__txt em { justify-self: start; font-style: normal; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; color: #061B31; background: linear-gradient(115deg, #FFD98A, #FFC14D); }
+.film__txt small { font-size: 13.5px; line-height: 1.45; color: #B4C3D6; }
+.film__pic:hover .film__glow { opacity: .9; }
+.film__cover + .film__play { left: auto; right: 14%; }
+.shot--ui { display: flex; justify-content: center; }
+.shot--ui .ui { max-width: 560px; }
+.pane.pane--still { padding: 0; position: relative; inset: auto; width: 100%; max-width: 560px; display: flex; justify-content: center; }
+@media (max-width: 760px) { .film__txt { max-width: 70%; } .film__txt small { display: none; } .film__cover + .film__play { right: 10%; width: 60px; height: 60px; margin: -30px 0 0 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .film__glow { animation: none; }
   .safe__glow { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

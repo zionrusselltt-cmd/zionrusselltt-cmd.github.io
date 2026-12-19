@@ -127,3 +127,10 @@
   btn.addEventListener("click", function () { var o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); });
   [].forEach.call(nav.querySelectorAll(".nav__links a"), function (a) { a.addEventListener("click", function () { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }); });
 })();
+
+/* Drawn screens outside the tabs play when they come on screen */
+(function () {
+  var els = document.querySelectorAll(".pane--still"); if (!els.length) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }); }, { threshold: .3 });
+  [].forEach.call(els, function (el) { io.observe(el); });
+})();
