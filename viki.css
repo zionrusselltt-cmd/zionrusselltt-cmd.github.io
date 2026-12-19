@@ -784,6 +784,23 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
 .end:has(.rband--end) { padding-bottom: clamp(210px, 22vw, 340px); }
 .end:has(.rband--end)::before { display: none; }
 
+
+/* launch photo banner on the home page */
+.launch { padding: clamp(40px, 5vw, 72px) 24px 0; }
+.launch__box { position: relative; max-width: 1440px; margin: 0 auto; border-radius: 16px; overflow: hidden; aspect-ratio: 2048 / 860; background: #0B1220; box-shadow: 0 40px 90px -40px rgba(6,27,49,.45); }
+.launch__box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.launch__box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,10,24,.92) 0%, rgba(6,10,24,.6) 26%, rgba(6,10,24,0) 46%); pointer-events: none; }
+.launch__copy { position: absolute; z-index: 1; left: clamp(24px, 4vw, 56px); right: clamp(24px, 4vw, 56px); bottom: clamp(24px, 3.4vw, 44px); display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; color: #fff; }
+.launch__copy h2 { margin: 0; max-width: 780px; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.02em; font-weight: 500; color: #fff; }
+.launch__btn { flex: none; background: #fff; color: #2F6BEA; }
+.launch__btn:hover { background: #EAF1FF; }
+@media (max-width: 760px) {
+  .launch__box { aspect-ratio: 4 / 5; border-radius: 14px; }
+  .launch__box img { object-position: 11% center; }
+  .launch__box::after { background: linear-gradient(0deg, rgba(6,10,24,.94) 0%, rgba(6,10,24,.65) 34%, rgba(6,10,24,0) 58%); }
+  .launch__copy { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rc__f, .rc__ok, .inv__l, .inv__stamp, .tphone__room, .rcal__bk, .rcal__note, .chat__b, .tcal__d { opacity: 1 !important; transform: none !important; animation: none !important; } .inv__stamp { transform: rotate(-12deg) !important; } .rcal__try { display: none; }
   .tile__art--flow::before, .end::before { animation: none; }
