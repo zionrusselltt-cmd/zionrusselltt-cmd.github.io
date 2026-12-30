@@ -73,8 +73,8 @@ h1, h2, h3, h4, h5, h6, p { margin: 0; }
 .peek svg { flex: 1; height: 40px; }
 .peek svg path { fill: none; stroke: var(--books); stroke-width: 2; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2.4s .6s ease forwards; }
 .peek .meter { flex: 1; height: 8px; border-radius: 99px; background: var(--panel-2); overflow: hidden; }
-.peek .meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--stay), var(--lagoon)); animation: grow 2s .8s ease forwards; }
-@keyframes grow { to { width: 62.5%; } }
+.peek .meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--stay), var(--lagoon)); animation: meterfill 2s .8s ease forwards; }
+@keyframes meterfill { to { width: 62.5%; } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
 /* customers strip */
@@ -851,3 +851,29 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
 }
 
 .foot__grid .brand { display: flex; }
+
+
+/* ================= fixes, 29 Dec 2026 ================= */
+/* home: three security cards in one row */
+.safe__grid--3 { grid-template-columns: repeat(3, 1fr); }
+.safe__grid--3 .safe__card, .safe__grid--3 .safe__card:nth-child(n+4) { grid-column: auto; }
+@media (max-width: 1100px) { .safe__grid--3 { grid-template-columns: 1fr; } .safe__grid--3 .safe__card:last-child { grid-column: auto; } }
+/* home: one line for accounting firms */
+.firmline { margin-top: 28px; padding: 20px 24px; border-radius: 12px; background: var(--panel); font-size: 17px; line-height: 1.5; color: var(--grey); }
+.firmline b { color: var(--navy); font-weight: 500; }
+.firmline a { color: var(--books); font-weight: 500; white-space: nowrap; }
+/* closing section without the band */
+.end { padding-bottom: 120px; }
+@media (max-width: 760px) {
+  /* product label stays on one line beside the logo */
+  .prod__top { flex-wrap: wrap; gap: 10px; } .prod__top span { white-space: nowrap; font-size: 12px; }
+  /* the hero ribbon sits beside the headline, not behind it */
+  .hero .ribbon { height: 300px; opacity: .55; } .phero .ribbon { height: 260px; opacity: .55; }
+  .firmline { font-size: 15.5px; padding: 18px; }
+  .end { padding: 88px 24px; }
+}
+.end::before { display: none; }
+.prod__btns + .see { margin-top: 56px; }
+@media (min-width: 1101px) { .hero h1 > span { display: block; } }
+@media (max-width: 760px) { .badge { font-size: 12px; } }
+.prod h2 + .see { margin-top: 44px; }
