@@ -877,3 +877,17 @@ html:not(.js) .fix s { text-decoration-color: rgba(100,116,141,.75); }
 @media (min-width: 1101px) { .hero h1 > span { display: block; } }
 @media (max-width: 760px) { .badge { font-size: 12px; } }
 .prod h2 + .see { margin-top: 44px; }
+/* tablet sizes: menu button instead of a wrapped menu, and a quieter ribbon behind the headline */
+.brand, .nav__links a, .nav__right .btn { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav__links { display: none; }
+  .menu-btn { display: inline-flex; margin-left: 0; order: 3; }
+  .nav__right { margin-left: auto; }
+  .nav.open .nav__links { display: flex; flex-direction: column; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; box-shadow: var(--shadow); }
+  .nav.open .nav__links a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .nav.open .nav__links a:last-child { border-bottom: 0; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero .ribbon, .phero .ribbon { opacity: .5; }
+  .hero h1 > span { display: block; }
+}
